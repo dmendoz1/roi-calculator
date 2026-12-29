@@ -1,0 +1,16 @@
+{
+  "brand": "Northstar",
+  "appTitle": "Calculadora de valor Northstar",
+  "language": {
+    "label": "Idioma",
+    "en": "Inglés",
+    "es": "Español"
+  },
+  "intro": "Estima el valor financiero de adoptar la plataforma Northstar. Ingresa los datos de la empresa y los supuestos para ver el ahorro proyectado, el ROI y el periodo de recuperación.",
+  "disclaimer": "Solo estimaciones ilustrativas. Estas cifras son para demostración y no constituyen asesoría financiera.",
+  "workspace": "Espacio de la calculadora",
+  "inputsTitle": "Datos de la empresa",
+  "inputsPlaceholder": "Aquí aparecerán los controles del perfil y los supuestos.",
+  "resultsTitle": "Valor proyectado",
+  "resultsPlaceholder": "Aquí aparecerán los resultados de ROI y los gráficos en vivo."
+}
