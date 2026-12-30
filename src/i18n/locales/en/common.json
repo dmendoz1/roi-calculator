@@ -1,0 +1,16 @@
+{
+  "brand": "Northstar",
+  "appTitle": "Northstar Value Calculator",
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "es": "Spanish"
+  },
+  "intro": "Estimate the financial value of adopting the Northstar platform. Enter company details and assumptions to see projected savings, ROI, and payback.",
+  "disclaimer": "Illustrative estimates only. These figures are for demonstration and are not financial advice.",
+  "workspace": "Calculator workspace",
+  "inputsTitle": "Company inputs",
+  "inputsPlaceholder": "Profile and assumption controls will appear here.",
+  "resultsTitle": "Projected value",
+  "resultsPlaceholder": "Live ROI results and charts will appear here."
+}
