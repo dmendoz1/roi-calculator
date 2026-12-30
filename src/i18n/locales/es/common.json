@@ -10,7 +10,22 @@
   "disclaimer": "Solo estimaciones ilustrativas. Estas cifras son para demostración y no constituyen asesoría financiera.",
   "workspace": "Espacio de la calculadora",
   "inputsTitle": "Datos de la empresa",
-  "inputsPlaceholder": "Aquí aparecerán los controles del perfil y los supuestos.",
   "resultsTitle": "Valor proyectado",
-  "resultsPlaceholder": "Aquí aparecerán los resultados de ROI y los gráficos en vivo."
+  "preview": {
+    "employees": "Empleados",
+    "employeesHint": "Personal de tiempo completo que usará la plataforma.",
+    "employeesError": "Ingresa un número entero de al menos 1.",
+    "industry": "Industria",
+    "industrySoftware": "Software",
+    "industryHealthcare": "Salud",
+    "industryFinance": "Servicios financieros",
+    "reduction": "Reducción del tiempo de proceso",
+    "reductionHint": "Reducción esperada del tiempo dedicado a trabajo repetitivo.",
+    "reductionValue": "{{value}} por ciento",
+    "includeSupport": "Incluir ahorros de soporte",
+    "copyLink": "Copiar enlace",
+    "methodology": "Metodología",
+    "methodologyHint": "Las fórmulas son ilustrativas y no constituyen asesoría financiera.",
+    "loading": "Cargando el valor proyectado"
+  }
 }

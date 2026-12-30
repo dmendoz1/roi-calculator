@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Select } from '@/components/ui/Select'
 import { changeAppLanguage } from '@/i18n'
 import {
   isSupportedLocale,
@@ -15,8 +16,8 @@ export function LanguageSwitcher() {
   return (
     <label className="ml-auto flex shrink-0 items-center gap-2 text-sm text-muted">
       <span>{t('language.label')}</span>
-      <select
-        className="rounded-md border border-line bg-surface px-2 py-1 text-ink"
+      <Select
+        className="w-auto px-2 py-1"
         value={currentLocale}
         onChange={(event) => {
           const nextLocale = event.target.value
@@ -31,7 +32,7 @@ export function LanguageSwitcher() {
             {t(`language.${locale}`)}
           </option>
         ))}
-      </select>
+      </Select>
     </label>
   )
 }
