@@ -17,7 +17,8 @@ export function LanguageSwitcher() {
     <label className="ml-auto flex shrink-0 items-center gap-2 text-sm text-muted">
       <span>{t('language.label')}</span>
       <Select
-        className="w-auto px-2 py-1"
+        compact
+        className="w-auto"
         value={currentLocale}
         onChange={(event) => {
           const nextLocale = event.target.value
