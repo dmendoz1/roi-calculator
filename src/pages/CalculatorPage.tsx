@@ -1,14 +1,18 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { EmptyState } from '@/components/feedback/EmptyState'
+import { ErrorState } from '@/components/feedback/ErrorState'
+import { LoadingState } from '@/components/feedback/LoadingState'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Field } from '@/components/ui/Field'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
-import { Skeleton } from '@/components/ui/Skeleton'
 import { Slider } from '@/components/ui/Slider'
 import { Toggle } from '@/components/ui/Toggle'
 import { Tooltip } from '@/components/ui/Tooltip'
+
+type ResultsPreview = 'loading' | 'error' | 'empty'
 
 export function CalculatorPage() {
   const { t } = useTranslation()
@@ -16,12 +20,37 @@ export function CalculatorPage() {
   const [industry, setIndustry] = useState('software')
   const [reduction, setReduction] = useState(25)
   const [includeSupport, setIncludeSupport] = useState(true)
+  const [resultsPreview, setResultsPreview] =
+    useState<ResultsPreview>('loading')
 
   const employeeCount = Number(employees)
   const employeesError =
     employees.trim() === '' || !Number.isInteger(employeeCount) || employeeCount < 1
       ? t('preview.employeesError')
       : undefined
+
+  function renderResultsBody() {
+    switch (resultsPreview) {
+      case 'error':
+        return (
+          <ErrorState
+            title={t('feedback.error.title')}
+            message={t('feedback.error.message')}
+            retryLabel={t('feedback.error.retry')}
+            onRetry={() => setResultsPreview('loading')}
+          />
+        )
+      case 'empty':
+        return (
+          <EmptyState
+            title={t('feedback.empty.title')}
+            description={t('feedback.empty.description')}
+          />
+        )
+      default:
+        return <LoadingState message={t('preview.loading')} />
+    }
+  }
 
   return (
     <>
@@ -100,13 +129,29 @@ export function CalculatorPage() {
                 <Button variant="secondary">{t('preview.methodology')}</Button>
               </Tooltip>
             </div>
-            <div aria-busy="true" aria-live="polite" className="flex flex-col gap-3">
-              <span className="sr-only">{t('preview.loading')}</span>
-              <Skeleton className="h-8 w-40" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-5/6" />
-              <Skeleton className="h-24 w-full" />
-            </div>
+            <Field id="results-preview" label={t('preview.resultsPreview')}>
+              <Select
+                className="w-full"
+                value={resultsPreview}
+                onChange={(event) => {
+                  const value = event.target.value
+                  if (
+                    value === 'loading' ||
+                    value === 'error' ||
+                    value === 'empty'
+                  ) {
+                    setResultsPreview(value)
+                  }
+                }}
+              >
+                <option value="loading">
+                  {t('preview.resultsPreviewLoading')}
+                </option>
+                <option value="error">{t('preview.resultsPreviewError')}</option>
+                <option value="empty">{t('preview.resultsPreviewEmpty')}</option>
+              </Select>
+            </Field>
+            {renderResultsBody()}
           </div>
         </Card>
       </section>
