@@ -1,7 +1,27 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
+import { Field } from '@/components/ui/Field'
+import { Input } from '@/components/ui/Input'
+import { Select } from '@/components/ui/Select'
+import { Skeleton } from '@/components/ui/Skeleton'
+import { Slider } from '@/components/ui/Slider'
+import { Toggle } from '@/components/ui/Toggle'
+import { Tooltip } from '@/components/ui/Tooltip'
 
 export function CalculatorPage() {
   const { t } = useTranslation()
+  const [employees, setEmployees] = useState('1000')
+  const [industry, setIndustry] = useState('software')
+  const [reduction, setReduction] = useState(25)
+  const [includeSupport, setIncludeSupport] = useState(true)
+
+  const employeeCount = Number(employees)
+  const employeesError =
+    employees.trim() === '' || !Number.isInteger(employeeCount) || employeeCount < 1
+      ? t('preview.employeesError')
+      : undefined
 
   return (
     <>
@@ -15,14 +35,80 @@ export function CalculatorPage() {
         <h2 id="calculator-shell-heading" className="sr-only">
           {t('workspace')}
         </h2>
-        <article className="rounded-xl border border-line bg-surface p-5 shadow-sm">
-          <h3 className="text-base font-semibold">{t('inputsTitle')}</h3>
-          <p className="mt-2 text-sm text-muted">{t('inputsPlaceholder')}</p>
-        </article>
-        <article className="rounded-xl border border-line bg-surface p-5 shadow-sm">
-          <h3 className="text-base font-semibold">{t('resultsTitle')}</h3>
-          <p className="mt-2 text-sm text-muted">{t('resultsPlaceholder')}</p>
-        </article>
+        <Card title={t('inputsTitle')}>
+          <div className="flex flex-col gap-5">
+            <Field
+              id="employee-count"
+              label={t('preview.employees')}
+              hint={t('preview.employeesHint')}
+              error={employeesError}
+            >
+              <Input
+                inputMode="numeric"
+                value={employees}
+                onChange={(event) => setEmployees(event.target.value)}
+              />
+            </Field>
+
+            <Field id="industry" label={t('preview.industry')}>
+              <Select
+                className="w-full"
+                value={industry}
+                onChange={(event) => setIndustry(event.target.value)}
+              >
+                <option value="software">{t('preview.industrySoftware')}</option>
+                <option value="healthcare">
+                  {t('preview.industryHealthcare')}
+                </option>
+                <option value="finance">{t('preview.industryFinance')}</option>
+              </Select>
+            </Field>
+
+            <Field
+              id="process-reduction"
+              label={t('preview.reduction')}
+              hint={`${t('preview.reductionValue', { value: reduction })}. ${t('preview.reductionHint')}`}
+            >
+              <Slider
+                min={0}
+                max={50}
+                step={1}
+                value={reduction}
+                valueText={t('preview.reductionValue', { value: reduction })}
+                onChange={(event) => setReduction(Number(event.target.value))}
+              />
+            </Field>
+
+            <Field
+              id="include-support"
+              label={t('preview.includeSupport')}
+              layout="inline"
+            >
+              <Toggle
+                checked={includeSupport}
+                onChange={(event) => setIncludeSupport(event.target.checked)}
+              />
+            </Field>
+          </div>
+        </Card>
+
+        <Card title={t('resultsTitle')}>
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button disabled>{t('preview.copyLink')}</Button>
+              <Tooltip content={t('preview.methodologyHint')}>
+                <Button variant="secondary">{t('preview.methodology')}</Button>
+              </Tooltip>
+            </div>
+            <div aria-busy="true" aria-live="polite" className="flex flex-col gap-3">
+              <span className="sr-only">{t('preview.loading')}</span>
+              <Skeleton className="h-8 w-40" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-5/6" />
+              <Skeleton className="h-24 w-full" />
+            </div>
+          </div>
+        </Card>
       </section>
     </>
   )

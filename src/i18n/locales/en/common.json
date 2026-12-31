@@ -10,7 +10,22 @@
   "disclaimer": "Illustrative estimates only. These figures are for demonstration and are not financial advice.",
   "workspace": "Calculator workspace",
   "inputsTitle": "Company inputs",
-  "inputsPlaceholder": "Profile and assumption controls will appear here.",
   "resultsTitle": "Projected value",
-  "resultsPlaceholder": "Live ROI results and charts will appear here."
+  "preview": {
+    "employees": "Employees",
+    "employeesHint": "Full-time staff who will use the platform.",
+    "employeesError": "Enter a whole number of at least 1.",
+    "industry": "Industry",
+    "industrySoftware": "Software",
+    "industryHealthcare": "Healthcare",
+    "industryFinance": "Financial services",
+    "reduction": "Process time reduction",
+    "reductionHint": "Expected reduction in time spent on repetitive work.",
+    "reductionValue": "{{value}} percent",
+    "includeSupport": "Include support savings",
+    "copyLink": "Copy link",
+    "methodology": "Methodology",
+    "methodologyHint": "Formulas are illustrative and are not financial advice.",
+    "loading": "Loading projected value"
+  }
 }
