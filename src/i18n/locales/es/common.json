@@ -11,6 +11,17 @@
   "workspace": "Espacio de la calculadora",
   "inputsTitle": "Datos de la empresa",
   "resultsTitle": "Valor proyectado",
+  "feedback": {
+    "error": {
+      "title": "Algo salió mal",
+      "message": "No pudimos cargar esta sección. Comprueba tu conexión e inténtalo de nuevo.",
+      "retry": "Reintentar"
+    },
+    "empty": {
+      "title": "Aún no hay resultados",
+      "description": "Ingresa datos válidos de la empresa para ver el ahorro proyectado y el ROI aquí."
+    }
+  },
   "preview": {
     "employees": "Empleados",
     "employeesHint": "Personal de tiempo completo que usará la plataforma.",
@@ -26,6 +37,10 @@
     "copyLink": "Copiar enlace",
     "methodology": "Metodología",
     "methodologyHint": "Las fórmulas son ilustrativas y no constituyen asesoría financiera.",
-    "loading": "Cargando el valor proyectado"
+    "loading": "Cargando el valor proyectado",
+    "resultsPreview": "Vista previa de resultados",
+    "resultsPreviewLoading": "Cargando",
+    "resultsPreviewError": "Error",
+    "resultsPreviewEmpty": "Vacío"
   }
 }

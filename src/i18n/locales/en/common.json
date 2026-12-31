@@ -11,6 +11,17 @@
   "workspace": "Calculator workspace",
   "inputsTitle": "Company inputs",
   "resultsTitle": "Projected value",
+  "feedback": {
+    "error": {
+      "title": "Something went wrong",
+      "message": "We could not load this section. Check your connection and try again.",
+      "retry": "Retry"
+    },
+    "empty": {
+      "title": "No results yet",
+      "description": "Enter valid company inputs to see projected savings and ROI here."
+    }
+  },
   "preview": {
     "employees": "Employees",
     "employeesHint": "Full-time staff who will use the platform.",
@@ -26,6 +37,10 @@
     "copyLink": "Copy link",
     "methodology": "Methodology",
     "methodologyHint": "Formulas are illustrative and are not financial advice.",
-    "loading": "Loading projected value"
+    "loading": "Loading projected value",
+    "resultsPreview": "Results preview",
+    "resultsPreviewLoading": "Loading",
+    "resultsPreviewError": "Error",
+    "resultsPreviewEmpty": "Empty"
   }
 }
