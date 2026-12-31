@@ -19,42 +19,30 @@ type TooltipProps = {
 export function Tooltip({ content, children }: TooltipProps) {
   const tooltipId = useId()
   const [open, setOpen] = useState(false)
-  const [dismissed, setDismissed] = useState(false)
-  const visible = open && !dismissed
   const describedBy = [children.props['aria-describedby'], tooltipId]
     .filter(Boolean)
     .join(' ')
 
-  function show() {
-    setOpen(true)
-    setDismissed(false)
-  }
-
-  function hide() {
-    setOpen(false)
-    setDismissed(false)
-  }
-
   function handleBlur(event: FocusEvent<HTMLSpanElement>) {
     const nextTarget = event.relatedTarget
     if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
-      hide()
+      setOpen(false)
     }
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLSpanElement>) {
-    if (event.key === 'Escape' && visible) {
+    if (event.key === 'Escape' && open) {
       event.stopPropagation()
-      setDismissed(true)
+      setOpen(false)
     }
   }
 
   return (
     <span
       className="relative inline-flex"
-      onMouseEnter={show}
-      onMouseLeave={hide}
-      onFocus={show}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
     >
@@ -62,12 +50,12 @@ export function Tooltip({ content, children }: TooltipProps) {
         'aria-describedby': describedBy || undefined,
       })}
       <span
-        className={`absolute top-full left-1/2 z-10 -translate-x-1/2 pt-2 ${visible ? '' : 'pointer-events-none'}`}
+        className={`absolute top-full left-1/2 z-10 -translate-x-1/2 pt-2 ${open ? '' : 'pointer-events-none'}`}
       >
         <span
           id={tooltipId}
           role="tooltip"
-          hidden={!visible}
+          hidden={!open}
           className="block w-max max-w-56 rounded-md bg-ink px-2 py-1 text-xs text-white shadow-sm"
         >
           {content}
